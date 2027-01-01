@@ -1,9 +1,18 @@
 FROM ubuntu:26.04
 
+# InstallToUbuntu.sh tries to install QDK's dependencies itself, but fails on
+# recent Ubuntu releases, because the package python no longer exists.
 RUN apt-get update -y && \
     apt-get install -y --no-install-recommends \
     git-core \
-    ca-certificates
+    ca-certificates \
+    build-essential \
+    wget \
+    bsdextrautils \
+    curl \
+    python3 \
+    openssl \
+    rsync
 RUN git clone https://github.com/qnap-dev/QDK.git
 RUN cd /QDK && ./InstallToUbuntu.sh install
 COPY build-qpkg.sh /
